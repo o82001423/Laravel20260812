@@ -78,7 +78,7 @@
                     <td class="text-center">{{$value->id}}</td>
                     <td class="text-center">{{$value->name}}
                     <td>
-                        <a href="{{route('')}}">修改</a> &nbsp;&nbsp;
+                        <a href="">修改</a> &nbsp;&nbsp;
                         <a href="./del.html?id=1">刪除</a>
                     </td>
                 </tr>
