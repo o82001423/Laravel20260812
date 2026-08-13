@@ -58,7 +58,11 @@ class CatController extends Controller
      */
     public function edit(Cat $cat)
     {
-        //
+        //dd($cat->name)
+        $data = $cat;
+        // dd("hollow edit id");
+        return view('cats.edit') ->with(['data'=> $data]);
+
     }
 
     /**
@@ -66,7 +70,16 @@ class CatController extends Controller
      */
     public function update(Request $request, Cat $cat)
     {
-        //
+        $input = $request->except('_token','_method');
+        // $input = $request->all();
+        // dd($input);
+        $id = $cat ->id;
+        // $data = Cat::find($id);
+        $data = cat::where('id',$id)->first();
+        // dd($data);
+        $data->name = $input['name'];
+        $data->save();
+        return redirect()->route('cats.index');
     }
 
     /**
@@ -74,6 +87,11 @@ class CatController extends Controller
      */
     public function destroy(Cat $cat)
     {
-        //
+        $id = $cat ->id;
+        $data = cat::where('id',$id)->first();
+        Cat:: where('id',$id)->first()->delete();
+        //dd($id);
+        //dd('del ok');
+        return redirect()->route('cats.index');
     }
 }
