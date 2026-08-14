@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Phone extends Model
 {
     //
-    public function student(): BelongsTo
+    public function students(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

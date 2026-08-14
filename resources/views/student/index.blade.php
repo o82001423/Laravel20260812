@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,30 +8,31 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <style>
-        /* th,
+    /* th,
         td {
             text-align: center;
         } */
-            /* 🎨 自訂紫色按鈕 */
-        .btn-purple {
-            background-color: #6f42c1; /* 這是 Bootstrap 官方定義的標準紫色 */
-            color: white;
-            border-color: #6f42c1;
-        }
+    /* 🎨 自訂紫色按鈕 */
+    .btn-purple {
+        background-color: #6f42c1;
+        /* 這是 Bootstrap 官方定義的標準紫色 */
+        color: white;
+        border-color: #6f42c1;
+    }
 
-        /* 🖱️ 滑鼠移上去時顏色變深 */
-        .btn-purple:hover {
-            background-color: #59359a;
-            color: white;
-            border-color: #59359a;
-        }
+    /* 🖱️ 滑鼠移上去時顏色變深 */
+    .btn-purple:hover {
+        background-color: #59359a;
+        color: white;
+        border-color: #59359a;
+    }
     </style>
 </head>
 
 <body>
 
     <!-- nav -->
-   <!-- <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+    <!-- <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="javascript:void(0)">Logo</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
@@ -72,12 +72,12 @@
         <h2>Cat Table Index</h2>
         <p>The .table-bordered class adds borders on all sides of the table and the cells:</p>
         <div class="text-end">
-            <a class="btn btn-purple" href="{{route('students.create')}}">新增</a>
+            <a class="btn btn-purple" href="{{route('student.create')}}">新增</a>
         </div>
         <table class="table table-bordered mt-5">
-         @php
-          //dd($data);
-         @endphp
+            @php
+            //dd($data);
+            @endphp
             <thead>
                 <tr>
                     <th class="text-center" width="10%">id</th>
@@ -90,22 +90,23 @@
                 @foreach ($data as $value)
                 <tr>
                     <td class="text-center">{{$value->id}}</td>
-                    <td class="text-center">{{$value->name}}<td>
+                    <td class="text-center">{{$value->name}}</td>
                     <td class="text-center">{{$value->phone->name}}<td>
-                        <a class="btn btn-purple" href="{{ route('students.edit', ['student' => $value->id]) }}">修改</a>
-                        <form action="{{route('students.destroy',['student'=>$value->id])}}" method="POST" class=" d-inline-block">
+                    
+                        <a class="btn btn-purple" href="{{ route('student.edit', ['student' => $value->id]) }}">修改</a>
+                        <form action="{{route('student.destroy',['student'=>$value->id])}}" method="POST"class=" d-inline-block">
                             @csrf
                             @method('DELETE')
-                            <a href="{{route('students.edit',['student'=>$value->id])}}"></a>
-                            <button class="btn btn-danger" type="submit" >刪除</button>
+                            <a href="{{route('student.edit',['student'=>$value->id])}}"></a>
+                            <button class="btn btn-danger" type="submit">刪除</button>
                         </form>
                         <!-- <a href="">刪除</a> -->
-                    </td>
+                   
                 </tr>
                 @endforeach
             </tbody>
         </table>
-        
+
     </div>
 
 </body>

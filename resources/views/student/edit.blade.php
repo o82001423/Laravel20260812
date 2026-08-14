@@ -39,7 +39,7 @@
     <!-- nav end -->
     <div class="container mt-3">
         <h2>Student Create form 新增</h2>
-        <form action="{{route('students.store')}}" method="POST">
+        <form action="{{route('student.store')}}" method="POST">
             @csrf
             <div class="mb-3 mt-3">
                 <label for="name">Name:</label>
